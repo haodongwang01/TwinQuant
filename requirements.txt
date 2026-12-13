@@ -1,0 +1,20 @@
+--extra-index-url https://download.pytorch.org/whl/cu130
+
+packaging
+tqdm==4.67.3
+wandb==0.27.2
+numpy
+peft
+
+torch==2.10.0+cu130
+transformers>=5.2.0
+accelerate
+safetensors
+sentencepiece
+protobuf
+tiktoken
+datasets>=3.0,<5.0
+lm-eval==0.4.12
+pyarrow>=15,<22
+
+# Install the CUDA-compatible fast-hadamard-transform build separately.

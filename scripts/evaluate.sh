@@ -1,0 +1,65 @@
+#!/usr/bin/env bash
+# Set MODEL_PATH to original HF weights or a standalone TwinQuant deployment.
+# All evaluation options are listed here; command-line arguments override them.
+set -euo pipefail
+GPUS="${GPUS:-}" # Optional visible CUDA IDs for data or layer placement
+MODEL_PATH="${MODEL_PATH:-}"
+MODEL_FAMILY="${MODEL_FAMILY:-auto}"
+MODEL_TYPE="${MODEL_TYPE:-auto}"
+EVALUATION_RUNTIME="${EVALUATION_RUNTIME:-native}"
+ATTENTION_BACKEND="${ATTENTION_BACKEND:-auto}"
+PREFILL_ATTENTION_BACKEND="${PREFILL_ATTENTION_BACKEND:-auto}"
+DECODE_ATTENTION_BACKEND="${DECODE_ATTENTION_BACKEND:-auto}"
+if [[ -z "${SGLANG_PYTHON:-}" ]]; then
+  if [[ -x .cache/sglang-0.5.23/bin/python ]]; then
+    SGLANG_PYTHON=".cache/sglang-0.5.23/bin/python"
+  elif [[ -x .cache/sglang-0.5.23-cu130/bin/python ]]; then
+    SGLANG_PYTHON=".cache/sglang-0.5.23-cu130/bin/python"
+  else
+    SGLANG_PYTHON=".cache/sglang-0.5.23/bin/python"
+  fi
+fi
+SGLANG_EXECUTION_PROFILE="${SGLANG_EXECUTION_PROFILE:-eager}"
+SGLANG_DEVELOPMENT="${SGLANG_DEVELOPMENT:-false}"
+SGLANG_CHUNK_SIZE="${SGLANG_CHUNK_SIZE:-1024}"
+SGLANG_R1_FUSION="${SGLANG_R1_FUSION:-auto}"
+DTYPE="${DTYPE:-auto}"
+DEVICE="${DEVICE:-cuda:0}"
+TASKS="${TASKS:-wikitext,arc_easy,arc_challenge,hellaswag,piqa,lambada_openai,winogrande}"
+BATCH_SIZE="${BATCH_SIZE:-auto}"
+PARALLEL="${PARALLEL:-auto}"
+MAX_LENGTH="${MAX_LENGTH:-4096}"
+OUTPUT_PATH="${OUTPUT_PATH:-results/evaluation.json}"
+DATA_CACHE="${DATA_CACHE:-datasets}"
+ONLINE="${ONLINE:-false}"
+LOG_SAMPLES="${LOG_SAMPLES:-false}"
+SAMPLE_SHARD="${SAMPLE_SHARD:-}"
+PRINT_CONFIG="${PRINT_CONFIG:-false}"
+
+source "$(dirname -- "${BASH_SOURCE[0]}")/_common.sh"
+value_arg model-path "${MODEL_PATH}"
+value_arg model-family "${MODEL_FAMILY}"
+value_arg model-type "${MODEL_TYPE}"
+value_arg runtime "${EVALUATION_RUNTIME}"
+value_arg attention-backend "${ATTENTION_BACKEND}"
+value_arg prefill-attention-backend "${PREFILL_ATTENTION_BACKEND}"
+value_arg decode-attention-backend "${DECODE_ATTENTION_BACKEND}"
+value_arg sglang-python "${SGLANG_PYTHON}"
+value_arg sglang-execution-profile "${SGLANG_EXECUTION_PROFILE}"
+bool_arg sglang-development "${SGLANG_DEVELOPMENT}"
+value_arg sglang-chunk-size "${SGLANG_CHUNK_SIZE}"
+value_arg sglang-r1-fusion "${SGLANG_R1_FUSION}"
+value_arg dtype "${DTYPE}"
+value_arg device "${DEVICE}"
+value_arg gpus "${GPUS}"
+value_arg tasks "${TASKS}"
+value_arg batch-size "${BATCH_SIZE}"
+value_arg parallel "${PARALLEL}"
+value_arg max-length "${MAX_LENGTH}"
+value_arg output-path "${OUTPUT_PATH}"
+value_arg data-cache "${DATA_CACHE}"
+bool_arg online "${ONLINE}"
+bool_arg log-samples "${LOG_SAMPLES}"
+value_arg sample-shard "${SAMPLE_SHARD}"
+bool_arg print-config "${PRINT_CONFIG}"
+exec "$run_python" evaluate.py "${args[@]}" "$@"

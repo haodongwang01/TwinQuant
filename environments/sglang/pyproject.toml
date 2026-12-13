@@ -1,0 +1,21 @@
+[build-system]
+requires = ["setuptools==79.0.1", "wheel==0.46.3"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "twinquant-sglang-runtime"
+version = "0.1.0"
+description = "Isolated SGLang runtime for existing TwinQuant integer checkpoints"
+requires-python = ">=3.11"
+dependencies = ["sglang==0.5.23", "safetensors"]
+
+[project.entry-points."sglang.srt.plugins"]
+twinquant = "twinquant.integrations.sglang.plugin:register"
+
+[tool.setuptools]
+package-dir = {"" = "../.."}
+packages = ["twinquant", "twinquant.integrations", "twinquant.integrations.sglang", "twinquant.integrations.sglang.models", "twinquant.inference", "twinquant.kernels"]
+
+[tool.setuptools.package-data]
+"twinquant.integrations.sglang" = ["api_contract.json", "r1_qualifications.json", "r1_quality_*.json", "numeric_qualifications.json", "numeric_quality_*.json"]
+"twinquant.kernels" = ["csrc/*.cu", "csrc/*.cuh", "csrc/*.cpp", "csrc/*.h"]

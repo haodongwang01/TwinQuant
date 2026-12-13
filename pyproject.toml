@@ -1,0 +1,47 @@
+[build-system]
+requires = ["setuptools>=69"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "twinquant"
+version = "0.1.0"
+description = "SVD, GPTQ and CE/KD training with standalone integer inference"
+requires-python = ">=3.10"
+dependencies = [
+  "packaging",
+  "tqdm>=4.67",
+  "wandb>=0.27",
+  "numpy",
+  "peft",
+  "torch>=2.10",
+  "transformers>=5.10.1",
+  "accelerate",
+  "safetensors",
+  "sentencepiece",
+  "protobuf",
+  "tiktoken",
+  "datasets>=3,<5",
+  "lm-eval==0.4.12",
+  "pyarrow>=15,<22",
+]
+
+[project.optional-dependencies]
+test = ["pytest>=8"]
+
+[project.entry-points."sglang.srt.plugins"]
+twinquant = "twinquant.integrations.sglang.plugin:register"
+
+[tool.setuptools.packages.find]
+include = ["twinquant", "twinquant.*"]
+
+[tool.setuptools.package-data]
+"twinquant.integrations.sglang" = ["api_contract.json"]
+"twinquant.kernels" = ["csrc/*.cu", "csrc/*.cuh", "csrc/*.cpp", "csrc/*.h"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = "-ra -m 'not gpu and not real_model'"
+markers = [
+  "gpu: requires one or more CUDA devices; run explicitly with -m gpu",
+  "real_model: requires retained model artifacts; run explicitly with -m real_model",
+]

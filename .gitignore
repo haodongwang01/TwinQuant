@@ -1,0 +1,42 @@
+__pycache__/
+*.py[cod]
+*$py.class
+*.egg-info/
+
+# Compiler, runtime, and test caches
+/.cache/
+.pytest_cache/
+.ruff_cache/
+.mypy_cache/
+.ipynb_checkpoints/
+build/
+
+# Experiment logs, datasets, and generated outputs
+/*.log
+/logs/
+/runs/
+/results/
+/test-output/
+/datasets/
+wandb/
+third_party/*
+
+# Model weights and checkpoints
+**/checkpoints/
+**/checkpoint-*/
+**/weights/
+**/model_weights/
+*.pt
+*.pth
+*.ckpt
+*.safetensors
+*.bin
+*.onnx
+*.gguf
+*.h5
+*.hdf5
+*.pb
+*.tflite
+*.engine
+*.trt
+*.weights
